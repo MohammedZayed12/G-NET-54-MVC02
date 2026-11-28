@@ -5,13 +5,12 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using GymManagement.AppDpContext;
-
+using GymManagment.DataAccess.AppDpContext;
 #nullable disable
 
 namespace GymManagement.Migrations
 {
-    [DbContext(typeof(GymManagement.AppDpContext.AppDpContext))]
+    [DbContext(typeof(AppDpContext))]
     [Migration("20260916012429_InitialCreate")]
     partial class InitialCreate
     {

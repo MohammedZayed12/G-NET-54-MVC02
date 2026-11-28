@@ -1,0 +1,316 @@
+﻿@using GymManagment.Busniess.ViewModel.member
+@model MemberToUpdateViewModel
+
+@{
+    ViewData["Title"] = $"Edit {Model.Name} - GymManagement";
+}
+
+<style>
+    .edit-member-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
+        max-width: 720px;
+    }
+
+    .profile-edit-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(28, 38, 48, 0.05);
+    }
+
+    /* الغلاف العلوي الكحلي */
+    .profile-cover {
+        height: 115px;
+        background-color: #1c2630;
+        position: relative;
+    }
+
+    .profile-avatar-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -58px;
+        padding: 0 24px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .profile-avatar {
+        width: 116px;
+        height: 116px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #ffffff;
+        background-color: #f3f4f6;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .member-name-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.4px;
+        margin: 14px 0 4px 0;
+    }
+
+    .member-role-sub {
+        font-size: 13px;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    .edit-form-body {
+        padding: 24px 32px 32px 32px;
+    }
+
+    .photo-change-box {
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        height: 42px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #111827;
+        background-color: #ffffff;
+    }
+
+        .form-control[type="file"] {
+            height: auto;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: #d93829;
+            box-shadow: 0 0 0 3px rgba(217, 56, 41, 0.12);
+        }
+
+    .section-divider-title {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #6b7280;
+        margin: 22px 0 12px 0;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .text-danger {
+        font-size: 12px;
+        margin-top: 4px;
+        display: block;
+    }
+
+    /* الأزرار السفلية */
+    .form-actions-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    .btn-back-list {
+        height: 42px;
+        padding: 0 20px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #374151;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .btn-back-list:hover {
+            background-color: #f9fafb;
+            border-color: #9ca3af;
+            color: #111827;
+        }
+
+    .btn-save-changes {
+        height: 42px;
+        padding: 0 26px;
+        border: none;
+        border-radius: 6px;
+        background-color: #d93829;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+    }
+
+        .btn-save-changes:hover {
+            background-color: #c02e20;
+            color: #ffffff;
+        }
+
+    @@media (max-width: 576px) {
+        .edit-form-body {
+            padding: 20px 18px 24px 18px;
+        }
+
+        .form-actions-bar {
+            flex-direction: column-reverse;
+        }
+
+        .btn-back-list,
+        .btn-save-changes {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="container py-4 edit-member-page">
+    <main role="main" class="pb-3">
+        <div class="profile-edit-card">
+            <!-- الغلاف العلوي -->
+            <div class="profile-cover"></div>
+
+            <!-- الصورة الشخصية والاسم -->
+            <div class="profile-avatar-wrap text-center">
+                @if (string.IsNullOrWhiteSpace(Model.Photo))
+                {
+                    <img id="avatarPreview"
+                         src="~/images/workout 2.jpg"
+                         alt="@Model.Name"
+                         class="profile-avatar" />
+                }
+                else
+                {
+                    <img id="avatarPreview"
+                         src="@Url.Action("Picture", "Member", new { id = Model.Id })"
+                         alt="@Model.Name"
+                         class="profile-avatar" />
+                }
+
+                <h2 class="member-name-title">@Model.Name</h2>
+                <p class="member-role-sub">Update contact details, address, or profile photo</p>
+            </div>
+
+            <!-- نموذج التعديل -->
+            <div class="edit-form-body">
+                <form asp-controller="Member"
+                      asp-action="EditMember"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <input asp-for="Id" type="hidden" />
+                    <input asp-for="Photo" type="hidden" />
+                    <input asp-for="Name" type="hidden" />
+
+                    <!-- تغيير الصورة -->
+                    <div class="photo-change-box">
+                        <label asp-for="PhotoFile" class="form-label">
+                            <i class="bi bi-camera me-1"></i> Change Profile Picture
+                        </label>
+                        <input asp-for="PhotoFile"
+                               id="photoFileInput"
+                               type="file"
+                               accept=".jpg,.jpeg,.png"
+                               class="form-control" />
+                        <span asp-validation-for="PhotoFile" class="text-danger"></span>
+                    </div>
+
+                    <!-- بيانات التواصل -->
+                    <div class="section-divider-title">Contact Information</div>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Phone" class="form-label">Phone</label>
+                            <input asp-for="Phone" class="form-control" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- بيانات العنوان -->
+                    <div class="section-divider-title">Address Details</div>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label asp-for="BuildingNumber" class="form-label">Building Number</label>
+                            <input asp-for="BuildingNumber" class="form-control" />
+                            <span asp-validation-for="BuildingNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label asp-for="Street" class="form-label">Street</label>
+                            <input asp-for="Street" class="form-control" />
+                            <span asp-validation-for="Street" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label asp-for="City" class="form-label">City</label>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- الأزرار -->
+                    <div class="form-actions-bar">
+                        <a asp-controller="Member"
+                           asp-action="Index"
+                           class="btn-back-list">
+                            <i class="bi bi-arrow-left"></i>
+                            <span>Back to List</span>
+                        </a>
+
+                        <button type="submit" class="btn-save-changes">
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Save Changes</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById("photoFileInput")?.addEventListener("change", function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById("avatarPreview").src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,309 @@
+﻿@using GymManagment.Busniess.ViewModel.member
+@model MemberIndexViewModel
+
+@{
+    ViewData["Title"] = $"{Model.Name} - Member Details";
+}
+
+<style>
+    .member-details-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
+        max-width: 720px;
+    }
+
+    .details-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(28, 38, 48, 0.05);
+    }
+
+    /* الغلاف العلوي الكحلي */
+    .details-cover {
+        height: 115px;
+        background-color: #1c2630;
+        position: relative;
+    }
+
+    .details-avatar-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -58px;
+        padding: 0 24px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .details-avatar {
+        width: 116px;
+        height: 116px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #ffffff;
+        background-color: #f3f4f6;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .member-full-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.4px;
+        margin: 14px 0 8px 0;
+    }
+
+    .plan-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
+
+        .plan-pill.active-plan {
+            background-color: rgba(30, 158, 90, 0.12);
+            color: #1e9e5a;
+        }
+
+        .plan-pill.no-plan {
+            background-color: #f3f4f6;
+            color: #6b7280;
+        }
+
+    /* جسم البطاقة */
+    .details-body {
+        padding: 26px 32px 24px 32px;
+    }
+
+    .info-tile {
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 16px;
+        height: 100%;
+    }
+
+    .info-tile-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+        margin-bottom: 5px;
+    }
+
+        .info-tile-label i {
+            color: #1c2630;
+            font-size: 13px;
+        }
+
+    .info-tile-value {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #111827;
+        word-break: break-word;
+    }
+
+    /* الفوتر */
+    .details-footer {
+        padding: 18px 32px 26px 32px;
+        border-top: 1px solid #f3f4f6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .btn-back-list {
+        height: 42px;
+        padding: 0 22px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #374151;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .btn-back-list:hover {
+            background-color: #1c2630;
+            border-color: #1c2630;
+            color: #ffffff;
+        }
+
+    .btn-edit-profile {
+        height: 42px;
+        padding: 0 22px;
+        border: none;
+        border-radius: 6px;
+        background-color: #d93829;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: background-color 0.2s;
+    }
+
+        .btn-edit-profile:hover {
+            background-color: #c02e20;
+            color: #ffffff;
+        }
+
+    @@media (max-width: 576px) {
+        .details-body,
+        .details-footer {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .details-footer {
+            flex-direction: column-reverse;
+        }
+
+        .btn-back-list,
+        .btn-edit-profile {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="container py-4 member-details-page">
+    <main role="main" class="pb-3">
+        <div class="details-card">
+            <!-- الغلاف العلوي -->
+            <div class="details-cover"></div>
+
+            <!-- الصورة والاسم والباقة -->
+            <div class="details-avatar-wrap text-center">
+                @if (string.IsNullOrWhiteSpace(Model.Photo))
+                {
+                    <img src="~/images/User.jpg"
+                         alt="@Model.Name"
+                         class="details-avatar" />
+                }
+                else
+                {
+                    <img src="@Url.Action("Picture", "Member", new { id = Model.Id })"
+                         alt="@Model.Name"
+                         class="details-avatar" />
+                }
+
+                <h2 class="member-full-name">@Model.Name</h2>
+
+                @if (!string.IsNullOrWhiteSpace(Model.PlanName))
+                {
+                    <span class="plan-pill active-plan">
+                        <i class="bi bi-patch-check-fill"></i>
+                        <span>@Model.PlanName</span>
+                    </span>
+                }
+                else
+                {
+                    <span class="plan-pill no-plan">
+                        <i class="bi bi-dash-circle"></i>
+                        <span>No Plan</span>
+                    </span>
+                }
+            </div>
+
+            <!-- البيانات التفصيلية -->
+            <div class="details-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="info-tile">
+                            <span class="info-tile-label"><i class="bi bi-envelope"></i> Email</span>
+                            <div class="info-tile-value">@Model.Email</div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="info-tile">
+                            <span class="info-tile-label"><i class="bi bi-telephone"></i> Phone</span>
+                            <div class="info-tile-value">@Model.Phone</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="info-tile">
+                            <span class="info-tile-label"><i class="bi bi-person"></i> Gender</span>
+                            <div class="info-tile-value">@Model.Gender</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="info-tile">
+                            <span class="info-tile-label"><i class="bi bi-calendar-event"></i> Date of Birth</span>
+                            <div class="info-tile-value">
+                                @(Model.DateOfBirth.HasValue && Model.DateOfBirth.Value != DateTime.MinValue
+                                    ? Model.DateOfBirth.Value.ToString("yyyy-MM-dd")
+                                    : "-")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="info-tile">
+                            <span class="info-tile-label"><i class="bi bi-calendar-check"></i> Membership Start Date</span>
+                            <div class="info-tile-value">
+                                @(Model.JoinDate.HasValue && Model.JoinDate.Value != DateTime.MinValue
+                                    ? Model.JoinDate.Value.ToString("yyyy-MM-dd")
+                                    : "No Active Plan")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="info-tile">
+                            <span class="info-tile-label"><i class="bi bi-calendar-x"></i> Membership End Date</span>
+                            <div class="info-tile-value">
+                                @(Model.EndnDate.HasValue && Model.EndnDate.Value != DateTime.MinValue
+                                    ? Model.EndnDate.Value.ToString("yyyy-MM-dd")
+                                    : "No Active Plan")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="info-tile">
+                            <span class="info-tile-label"><i class="bi bi-geo-alt"></i> Address</span>
+                            <div class="info-tile-value">@(string.IsNullOrWhiteSpace(Model.address) ? "-" : Model.address)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأزرار السفلية -->
+            <div class="details-footer">
+                <a asp-controller="Member"
+                   asp-action="Index"
+                   class="btn-back-list">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Back to List</span>
+                </a>
+
+                <a asp-controller="Member"
+                   asp-action="EditMember"
+                   asp-route-id="@Model.Id"
+                   class="btn-edit-profile">
+                    <i class="bi bi-pencil-square"></i>
+                    <span>Edit Member</span>
+                </a>
+            </div>
+        </div>
+    </main>
+</div>

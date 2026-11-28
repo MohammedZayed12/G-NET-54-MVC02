@@ -1,0 +1,160 @@
+﻿@using GymManagment.Busniess.ViewModel.member
+@model MemberIndexViewModel
+
+@{
+    ViewData["Title"] = "Delete Member - GymManagement";
+}
+
+<style>
+    .delete-member-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
+    }
+
+    .confirm-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 36px 32px;
+        box-shadow: 0 4px 16px rgba(28, 38, 48, 0.06);
+        text-align: center;
+    }
+
+    .danger-icon-box {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background-color: rgba(217, 56, 41, 0.1);
+        color: #d93829;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-bottom: 18px;
+    }
+
+    .confirm-card h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.4px;
+        margin: 0 0 8px 0;
+    }
+
+    .member-target {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 22px;
+    }
+
+        .member-target strong {
+            color: #111827;
+        }
+
+    .warning-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: left;
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 13.5px;
+        color: #991b1b;
+        line-height: 1.5;
+        margin-bottom: 26px;
+    }
+
+        .warning-banner i {
+            color: #d93829;
+            font-size: 18px;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-cancel-delete {
+        flex: 1;
+        height: 44px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #374151;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .btn-cancel-delete:hover {
+            background-color: #f9fafb;
+            border-color: #9ca3af;
+            color: #111827;
+        }
+
+    .btn-confirm-delete {
+        flex: 1;
+        height: 44px;
+        border: none;
+        border-radius: 6px;
+        background-color: #d93829;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background-color 0.2s;
+    }
+
+        .btn-confirm-delete:hover {
+            background-color: #c02e20;
+            color: #ffffff;
+        }
+</style>
+
+<div class="container py-5 delete-member-page">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="confirm-card">
+                <div class="danger-icon-box">
+                    <i class="bi bi-trash3-fill"></i>
+                </div>
+
+                <h2>Delete member?</h2>
+                <p class="member-target">
+                    You are about to remove <strong>@Model.Name</strong> from the system.
+                </p>
+
+                <div class="warning-banner" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <div>
+                        <strong>Warning:</strong> This action cannot be undone. All member records, memberships, and check-in history will be permanently deleted.
+                    </div>
+                </div>
+
+                <form asp-action="DeleteConfirmes" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="action-buttons">
+                        <a asp-controller="Member" asp-action="Index" class="btn-cancel-delete">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn-confirm-delete">
+                            <i class="bi bi-trash3"></i>
+                            <span>Yes, Delete</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

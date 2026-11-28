@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="GymManagment.Busniess/GymManagment.Busniess.csproj" Id="af9e410d-1632-4e35-94d0-d80f746c919e" />
   <Project Path="GymManagment.DataAccess/GymManagment.DataAccess.csproj" Id="b0657d25-b751-4ddf-8af7-a4718bb457fb" />
-  <Project Path="WebApplication/GymManagmentPresentation.csproj" />
+  <Project Path="GymManagment.UnitTests/GymManagment.UnitTests.csproj" Id="7247d40c-be3c-43bf-861c-ae0b124544f1" />
+  <Project Path="WebAppplication/GymManagmentPresentation.csproj" />
 </Solution>

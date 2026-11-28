@@ -1,0 +1,286 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "Access Denied";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Access Denied - GymManagement</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: 'Inter', sans-serif;
+                background-color: #ffffff;
+                color: #1f2937;
+            }
+
+            .split-wrapper {
+                display: flex;
+                min-height: 100vh;
+                width: 100%;
+            }
+
+            /* ================= القسم الأيسر (الداكن) ================= */
+            .left-panel {
+                width: 48%;
+                background-color: #1c2630;
+                color: #ffffff;
+                padding: 48px 56px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .brand-logo {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 19px;
+                font-weight: 700;
+                letter-spacing: -0.3px;
+                color: #ffffff;
+            }
+
+            .logo-icon {
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background-color: #d93829;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: inset 0 0 0 5px #1c2630, inset 0 0 0 8px #d93829;
+            }
+
+            .dumbbell-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: auto 0;
+                padding: 20px 0;
+            }
+
+            .dumbbell-svg {
+                width: 100%;
+                max-width: 420px;
+                height: auto;
+            }
+
+            .hero-text h2 {
+                font-size: 42px;
+                font-weight: 700;
+                margin: 0 0 12px 0;
+                letter-spacing: -0.8px;
+                color: #ffffff;
+            }
+
+            .hero-text p {
+                font-size: 15px;
+                color: #9ca3af;
+                line-height: 1.5;
+                margin: 0;
+                max-width: 340px;
+            }
+
+            /* ================= القسم الأيمن (المحتوى) ================= */
+            .right-panel {
+                width: 52%;
+                background-color: #ffffff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 40px 24px;
+            }
+
+            .status-box {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .status-badge {
+                width: 56px;
+                height: 56px;
+                border-radius: 12px;
+                background-color: rgba(217, 56, 41, 0.1);
+                color: #d93829;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 26px;
+                margin-bottom: 22px;
+            }
+
+            .status-code {
+                display: inline-block;
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                color: #d93829;
+                margin-bottom: 6px;
+            }
+
+            .status-box h1 {
+                font-size: 32px;
+                font-weight: 700;
+                color: #111827;
+                margin: 0 0 12px 0;
+                letter-spacing: -0.5px;
+            }
+
+            .status-box p {
+                font-size: 14px;
+                color: #6b7280;
+                line-height: 1.6;
+                margin: 0 0 28px 0;
+            }
+
+            .btn-home {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 44px;
+                background-color: #d93829;
+                border: none;
+                border-radius: 6px;
+                color: #ffffff;
+                font-size: 14px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background-color 0.2s;
+            }
+
+                .btn-home:hover {
+                    background-color: #c02e20;
+                    color: #ffffff;
+                }
+
+            .btn-secondary-link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 44px;
+                margin-top: 12px;
+                background-color: #ffffff;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                color: #374151;
+                font-size: 14px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background-color 0.2s, border-color 0.2s;
+            }
+
+                .btn-secondary-link:hover {
+                    background-color: #f9fafb;
+                    border-color: #9ca3af;
+                    color: #111827;
+                }
+
+            /* التجاوب مع الشاشات الصغيرة */
+            @@media (max-width: 992px) {
+                .split-wrapper {
+                    flex-direction: column;
+                }
+
+                .left-panel {
+                    width: 100%;
+                    padding: 32px 24px;
+                }
+
+                .dumbbell-container {
+                    display: none;
+                }
+
+                .hero-text h2 {
+                    font-size: 28px;
+                    margin-top: 24px;
+                }
+
+                .right-panel {
+                    width: 100%;
+                    padding: 48px 24px;
+                }
+            }
+</style>
+    <link rel="stylesheet" href="@Url.Content("~/css/auth.css")" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="split-wrapper">
+        <!-- ================= القسم الأيسر ================= -->
+        <div class="left-panel">
+            <div class="brand-logo">
+                <div class="logo-icon"><i class="bi bi-activity"></i></div>
+                <span>GymManagement</span>
+            </div>
+
+            <div class="dumbbell-container">
+                <svg class="dumbbell-svg" viewBox="0 0 460 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="192" y="135" width="76" height="10" rx="5" fill="#8C96A0" />
+
+                    <rect x="20" y="102" width="16" height="76" rx="4" fill="#8C96A0" />
+                    <rect x="42" y="94" width="16" height="92" rx="4" fill="#8C96A0" />
+                    <rect x="64" y="84" width="16" height="112" rx="4" fill="#8C96A0" />
+                    <rect x="86" y="70" width="16" height="140" rx="4" fill="#F2F4F7" />
+                    <rect x="108" y="56" width="16" height="168" rx="4" fill="#1E9E5A" />
+                    <rect x="130" y="42" width="16" height="196" rx="4" fill="#F5C324" />
+                    <rect x="152" y="28" width="16" height="224" rx="4" fill="#2E75B6" />
+                    <rect x="174" y="14" width="16" height="252" rx="4" fill="#D93829" />
+
+                    <rect x="270" y="14" width="16" height="252" rx="4" fill="#D93829" />
+                    <rect x="292" y="28" width="16" height="224" rx="4" fill="#2E75B6" />
+                    <rect x="314" y="42" width="16" height="196" rx="4" fill="#F5C324" />
+                    <rect x="336" y="56" width="16" height="168" rx="4" fill="#1E9E5A" />
+                    <rect x="358" y="70" width="16" height="140" rx="4" fill="#F2F4F7" />
+                    <rect x="380" y="84" width="16" height="112" rx="4" fill="#8C96A0" />
+                    <rect x="402" y="94" width="16" height="92" rx="4" fill="#8C96A0" />
+                    <rect x="424" y="102" width="16" height="76" rx="4" fill="#8C96A0" />
+                </svg>
+            </div>
+
+            <div class="hero-text">
+                <h2>Staff access required.</h2>
+                <p>This area is available to team members with the right permissions.</p>
+            </div>
+        </div>
+
+        <!-- ================= القسم الأيمن ================= -->
+        <div class="right-panel">
+            <div class="status-box">
+                <div class="status-badge">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+
+                <span class="status-code">Error 403</span>
+                <h1>Access Denied</h1>
+
+                <p>You’re signed in, but this account doesn’t have permission to view this page. Return home or sign in with an authorized staff account.</p>
+
+                <a asp-controller="Home" asp-action="Index" class="btn-home">
+                    <i class="bi bi-house-door me-2"></i> Back to Home
+                </a>
+
+                <a asp-controller="Account" asp-action="Login" class="btn-secondary-link">
+                    <i class="bi bi-person-switch me-2"></i> Switch Account
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+@using GymManagment.Busniess.ViewModel.TrainerModel
+@using GymManagment.Busniess.Enum
+@model CreateTrainerViewModel
+
+@{
+    ViewData["Title"] = "Add Trainer";
+}
+
+<section class="trainer-create-page">
+    <div class="container trainer-create-container">
+        <a asp-controller="Trainer" asp-action="Index" class="trainer-create-back">
+            <i class="bi bi-arrow-left"></i> Back to trainers
+        </a>
+
+        <header class="trainer-create-heading">
+            <span class="trainer-create-eyebrow"><i class="bi bi-person-workspace"></i> TEAM MANAGEMENT</span>
+            <h1>Add a trainer</h1>
+            <p>Create a trainer profile and add their contact and professional details.</p>
+        </header>
+
+        <form method="post" asp-controller="Trainer" asp-action="CreateTrainer" class="trainer-create-card">
+            @Html.AntiForgeryToken()
+
+            <div class="trainer-create-card-heading">
+                <span class="trainer-create-heading-icon"><i class="bi bi-person-plus"></i></span>
+                <div>
+                    <h2>Trainer details</h2>
+                    <p>Fill in the required information to add a team member.</p>
+                </div>
+            </div>
+
+            <div class="trainer-create-form-body">
+                <div asp-validation-summary="ModelOnly" class="trainer-create-validation" role="alert"></div>
+
+                <section class="trainer-create-section">
+                    <div class="trainer-create-section-heading">
+                        <span><i class="bi bi-person-vcard"></i></span>
+                        <div><h3>Personal information</h3><p>Contact and account details</p></div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Name" class="form-label">Trainer name</label>
+                            <input asp-for="Name" type="text" class="form-control" placeholder="Full name" autocomplete="name" />
+                            <span asp-validation-for="Name" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Email" class="form-label">Email address</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="trainer@example.com" autocomplete="email" />
+                            <span asp-validation-for="Email" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Create a password" autocomplete="new-password" />
+                            <span asp-validation-for="Password" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Enter the password again" autocomplete="new-password" />
+                            <span asp-validation-for="ConfirmPassword" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Phone" class="form-label"></label>
+                            <input asp-for="Phone" type="tel" class="form-control" placeholder="01xxxxxxxxx" autocomplete="tel" />
+                            <span asp-validation-for="Phone" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="DateOfBirth" class="form-label"></label>
+                            <input asp-for="DateOfBirth" class="form-control" type="date" value="@(Model.DateOfBirth == DateTime.MinValue ? "" : Model.DateOfBirth.ToString("yyyy-MM-dd"))" />
+                            <span asp-validation-for="DateOfBirth" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Gender" class="form-label"></label>
+                            <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select">
+                                <option value="">-- Select gender --</option>
+                            </select>
+                            <span asp-validation-for="Gender" class="trainer-create-field-error"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="trainer-create-section">
+                    <div class="trainer-create-section-heading">
+                        <span><i class="bi bi-geo-alt"></i></span>
+                        <div><h3>Address information</h3><p>Where the trainer is based</p></div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label asp-for="BindingNumber" class="form-label"></label>
+                            <input asp-for="BindingNumber" class="form-control" placeholder="Building number" />
+                            <span asp-validation-for="BindingNumber" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label asp-for="Street" class="form-label"></label>
+                            <input asp-for="Street" class="form-control" placeholder="Street name" />
+                            <span asp-validation-for="Street" class="trainer-create-field-error"></span>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label asp-for="City" class="form-label"></label>
+                            <input asp-for="City" class="form-control" placeholder="City" />
+                            <span asp-validation-for="City" class="trainer-create-field-error"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="trainer-create-section trainer-create-section-last">
+                    <div class="trainer-create-section-heading">
+                        <span><i class="bi bi-award"></i></span>
+                        <div><h3>Professional information</h3><p>Choose the trainer's area of expertise</p></div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Speciality" class="form-label"></label>
+                            <select asp-for="Speciality" asp-items="Html.GetEnumSelectList<Speciality>()" class="form-select">
+                                <option value="">-- Select specialty --</option>
+                            </select>
+                            <span asp-validation-for="Speciality" class="trainer-create-field-error"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="trainer-create-footer">
+                    <span class="trainer-create-hint"><i class="bi bi-info-circle"></i> You can update trainer details later.</span>
+                    <div class="trainer-create-actions">
+                        <a asp-controller="Trainer" asp-action="Index" class="trainer-create-cancel">Cancel</a>
+                        <button type="submit" class="trainer-create-submit"><i class="bi bi-plus-lg"></i> Add trainer</button>
+                    </div>
+                </footer>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

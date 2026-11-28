@@ -1,12 +1,11 @@
-﻿using GymManagment.DataAccess.Entity;
-using GymManagement.AppDpContext;
+﻿using GymManagment.Busniess.Entitys;
 using Microsoft.EntityFrameworkCore;
-
+using GymDbContext = GymManagment.DataAccess.AppDpContext.AppDpContext;
 namespace GymManagment.DataAccess.SeedData
 {
     public static class PlanSeeder
     {
-        public static async Task SeedPlansAsync(AppDpContext dbContext)
+        public static async Task SeedPlansAsync(GymDbContext dbContext)
         {
             if (!await dbContext.Plans.AnyAsync())
             {

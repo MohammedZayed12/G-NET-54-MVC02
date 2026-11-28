@@ -1,0 +1,75 @@
+@model SessionViewModel
+
+@{
+    ViewData["Title"] = "Session Details";
+    var statusClass = Model.Status == "Ongoing" ? "is-ongoing" : Model.Status == "Upcoming" ? "is-upcoming" : "is-completed";
+}
+
+<section class="session-detail-page">
+    <div class="container session-detail-container">
+        <a asp-action="Index" class="session-detail-back"><i class="bi bi-arrow-left"></i> Back to sessions</a>
+
+        <article class="session-detail-card">
+            <header class="session-detail-hero @statusClass">
+                <div class="session-detail-hero-top">
+                    <span class="session-detail-kicker"><i class="bi bi-calendar2-week"></i> SESSION DETAILS</span>
+                    <span class="session-detail-status"><span></span>@Model.Status</span>
+                </div>
+                <div class="session-detail-title-row">
+                    <span class="session-detail-mark"><i class="bi bi-activity"></i></span>
+                    <div>
+                        <h1>@Model.CategoryName</h1>
+                        <p>Training session information</p>
+                    </div>
+                </div>
+                <div class="session-detail-hero-orbit"></div>
+            </header>
+
+            <div class="session-detail-content">
+                <section class="session-detail-description" aria-labelledby="session-description-heading">
+                    <span class="session-detail-description-icon"><i class="bi bi-card-text"></i></span>
+                    <div>
+                        <h2 id="session-description-heading">About this session</h2>
+                        <p>@Model.Description</p>
+                    </div>
+                </section>
+
+                <div class="session-detail-section-heading">
+                    <span>SESSION OVERVIEW</span>
+                    <div></div>
+                </div>
+
+                <div class="session-detail-grid">
+                    <div class="session-detail-item">
+                        <span class="session-detail-item-icon"><i class="bi bi-person"></i></span>
+                        <span><small>Trainer</small><strong>@Model.TrainerName</strong></span>
+                    </div>
+                    <div class="session-detail-item">
+                        <span class="session-detail-item-icon"><i class="bi bi-people"></i></span>
+                        <span><small>Available slots</small><strong>@Model.AvailableSlots <em>of</em> @Model.Capacity</strong></span>
+                    </div>
+                    <div class="session-detail-item">
+                        <span class="session-detail-item-icon"><i class="bi bi-calendar-check"></i></span>
+                        <span><small>Starts</small><strong>@Model.StartDate.ToString("MMM d, yyyy") <span>@Model.StartDate.ToString("h:mm tt")</span></strong></span>
+                    </div>
+                    <div class="session-detail-item">
+                        <span class="session-detail-item-icon"><i class="bi bi-calendar-x"></i></span>
+                        <span><small>Ends</small><strong>@Model.EndDate.ToString("MMM d, yyyy") <span>@Model.EndDate.ToString("h:mm tt")</span></strong></span>
+                    </div>
+                    <div class="session-detail-item session-detail-duration">
+                        <span class="session-detail-item-icon"><i class="bi bi-hourglass-split"></i></span>
+                        <span>
+                            <small>Duration</small>
+                            <strong>@((int)Model.Duration.TotalHours > 0 ? $"{(int)Model.Duration.TotalHours} hr {Model.Duration.Minutes} min" : $"{Model.Duration.Minutes} min")</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <footer class="session-detail-footer">
+                    <span><i class="bi bi-info-circle"></i> Session information is managed by your club.</span>
+                    <a asp-action="Index" class="session-detail-back-button"><i class="bi bi-arrow-left"></i> Back to sessions</a>
+                </footer>
+            </div>
+        </article>
+    </div>
+</section>

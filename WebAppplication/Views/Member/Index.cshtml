@@ -1,0 +1,469 @@
+﻿@model IEnumerable<GymManagment.Busniess.ViewModel.member.MemberIndexViewModel>
+
+@{
+    ViewData["Title"] = "Members - GymManagement";
+}
+
+<style>
+    .members-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
+    }
+
+    /* رأس الصفحة */
+    .page-top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .section-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: #d93829;
+        background-color: rgba(217, 56, 41, 0.1);
+        padding: 4px 10px;
+        border-radius: 5px;
+        margin-bottom: 8px;
+    }
+
+    .page-top-bar h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.5px;
+        margin: 0 0 4px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .count-pill {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        background-color: #e5e7eb;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+
+    .page-top-bar p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    .btn-add-member {
+        height: 42px;
+        padding: 0 20px;
+        background-color: #d93829;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: background-color 0.2s;
+    }
+
+        .btn-add-member:hover {
+            background-color: #c02e20;
+            color: #ffffff;
+        }
+
+    /* بطاقة الجدول */
+    .table-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .members-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        .members-table thead th {
+            background-color: #f9fafb;
+            color: #6b7280;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 14px 18px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+            .members-table thead th:first-child {
+                border-top-left-radius: 12px;
+            }
+
+            .members-table thead th:last-child {
+                border-top-right-radius: 12px;
+            }
+
+        .members-table tbody tr {
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.15s ease;
+        }
+
+            .members-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .members-table tbody tr:hover {
+                background-color: #f9fafb;
+            }
+
+        .members-table td {
+            padding: 14px 18px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+    .member-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #f3f4f6;
+        background-color: #f3f4f6;
+    }
+
+    .member-name-cell {
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .member-email-cell {
+        color: #6b7280;
+        font-size: 13.5px;
+    }
+
+    .gender-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background-color: #f3f4f6;
+        color: #374151;
+    }
+
+    /* زر القائمة المنسدلة */
+    .btn-action-dots {
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #6b7280;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: all 0.15s;
+    }
+
+        .btn-action-dots:hover,
+        .btn-action-dots:focus {
+            background-color: #f3f4f6;
+            border-color: #e5e7eb;
+            color: #111827;
+        }
+
+    .action-dropdown-menu {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 6px;
+        min-width: 215px;
+        box-shadow: 0 10px 25px rgba(28, 38, 48, 0.12);
+    }
+
+        .action-dropdown-menu .dropdown-item {
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.15s;
+        }
+
+            .action-dropdown-menu .dropdown-item:hover {
+                background-color: #f3f4f6;
+                color: #111827;
+            }
+
+            .action-dropdown-menu .dropdown-item.text-danger {
+                color: #d93829 !important;
+            }
+
+                .action-dropdown-menu .dropdown-item.text-danger:hover {
+                    background-color: #fef2f2;
+                }
+
+    /* حالة عدم وجود أعضاء */
+    .empty-state-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 56px 24px;
+        text-align: center;
+    }
+
+    .empty-icon-box {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background-color: #f3f4f6;
+        color: #6b7280;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-bottom: 14px;
+    }
+</style>
+
+<div class="container py-4 members-page">
+    <main role="main" class="pb-3">
+        <!-- رأس الصفحة -->
+        <div class="page-top-bar">
+            <div>
+                <span class="section-label">DIRECTORY</span>
+                <h2>
+                    <span>Members</span>
+                    @if (Model is not null)
+                    {
+                        <span class="count-pill">@Model.Count()</span>
+                    }
+                </h2>
+                <p>Manage registered gym members, profiles, and health records.</p>
+            </div>
+
+            <a asp-controller="Member"
+               asp-action="Create"
+               class="btn-add-member">
+                <i class="bi bi-plus-lg"></i>
+                <span>Add Member</span>
+            </a>
+        </div>
+
+        <!-- قائمة الأعضاء -->
+        @if (Model is not null && Model.Any())
+        {
+            <div class="table-card">
+                <div class="table-responsive" style="overflow: visible;">
+                    <table class="table members-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 72px;">Photo</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Gender</th>
+                                <th>Phone</th>
+                                <th class="text-end" style="width: 90px;">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var member in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (string.IsNullOrWhiteSpace(member.Photo))
+                                        {
+                                            <img src="~/images/logo.jpg"
+                                                 alt="Default Avatar"
+                                                 class="member-avatar" />
+                                        }
+                                        else
+                                        {
+                                            <img src="@Url.Action("Picture", "Member", new { id = member.Id })"
+                                                 alt="@member.Name"
+                                                 class="member-avatar" />
+                                        }
+                                    </td>
+
+                                    <td class="member-name-cell">@member.Name</td>
+                                    <td class="member-email-cell">@member.Email</td>
+                                    <td>
+                                        <span class="gender-badge">@member.Gender.ToString()</span>
+                                    </td>
+                                    <td>@member.Phone</td>
+
+                                    <td class="text-end position-relative">
+                                        <div class="dropdown">
+                                            <button class="btn-action-dots"
+                                                    type="button"
+                                                    id="dropdownMenuButton-@member.Id"
+                                                    data-bs-toggle="dropdown"
+                                                    aria-expanded="false"
+                                                    aria-label="Actions">
+                                                <i class="bi bi-three-dots-vertical"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-menu-end action-dropdown-menu"
+                                                aria-labelledby="dropdownMenuButton-@member.Id">
+
+                                                <!-- View Member Picture -->
+                                                <li>
+                                                    <button type="button"
+                                                            class="dropdown-item"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#memberPictureModal"
+                                                            data-image-url="@(string.IsNullOrWhiteSpace(member.Photo)
+                                                                                                                                        ? Url.Content("~/images/logo.jpg")
+                                                                                                                                        : Url.Action("Picture", "Member", new { id = member.Id }))"
+                                                            data-member-name="@member.Name">
+                                                        <i class="bi bi-image text-secondary"></i>
+                                                        <span>View Picture</span>
+                                                    </button>
+                                                </li>
+
+                                                <li>
+                                                    <a asp-controller="Member"
+                                                       asp-action="MemberDetails"
+                                                       asp-route-id="@member.Id"
+                                                       class="dropdown-item">
+                                                        <i class="bi bi-person-vcard text-secondary"></i>
+                                                        <span>View Member Data</span>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a asp-controller="Member"
+                                                       asp-action="HealthRecordDetails"
+                                                       asp-route-id="@member.Id"
+                                                       class="dropdown-item">
+                                                        <i class="bi bi-heart-pulse text-secondary"></i>
+                                                        <span>View Health Record</span>
+                                                    </a>
+                                                </li>
+
+                                                <li><hr class="dropdown-divider my-1"></li>
+
+                                                <li>
+                                                    <a asp-controller="Member"
+                                                       asp-action="EditMember"
+                                                       asp-route-id="@member.Id"
+                                                       class="dropdown-item">
+                                                        <i class="bi bi-pencil-square text-secondary"></i>
+                                                        <span>Edit Member Data</span>
+                                                    </a>
+                                                </li>
+
+                                                <li><hr class="dropdown-divider my-1"></li>
+
+                                                <li>
+                                                    <a asp-controller="Member"
+                                                       asp-action="Delete"
+                                                       asp-route-id="@member.Id"
+                                                       class="dropdown-item text-danger">
+                                                        <i class="bi bi-trash3"></i>
+                                                        <span>Delete</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state-card">
+                <div class="empty-icon-box">
+                    <i class="bi bi-people"></i>
+                </div>
+                <h4 class="fw-bold mb-1" style="font-size: 18px;">No Members Available</h4>
+                <p class="text-muted mb-3" style="font-size: 14px;">Add your first member to get started.</p>
+                <a asp-controller="Member" asp-action="Create" class="btn-add-member">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Add Member</span>
+                </a>
+            </div>
+        }
+    </main>
+</div>
+
+<!-- Member Picture Modal -->
+<div class="modal fade"
+     id="memberPictureModal"
+     tabindex="-1"
+     aria-labelledby="memberPictureModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 12px; border: 1px solid #e5e7eb;">
+            <div class="modal-header" style="border-bottom: 1px solid #f3f4f6;">
+                <h5 class="modal-title fw-bold" style="font-size: 16px;" id="memberPictureModalLabel">
+                    Member Picture
+                </h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body text-center p-4">
+                <img id="memberPictureModalImage"
+                     src=""
+                     alt="Member Picture"
+                     class="img-fluid rounded"
+                     style="max-height: 65vh; width: auto; object-fit: contain;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const modal = document.getElementById("memberPictureModal");
+            const image = document.getElementById("memberPictureModalImage");
+            const title = document.getElementById("memberPictureModalLabel");
+
+            if (!modal || !image || !title) {
+                return;
+            }
+
+            modal.addEventListener("show.bs.modal", function(event) {
+                const trigger = event.relatedTarget;
+                if (!(trigger instanceof HTMLElement)) {
+                    return;
+                }
+
+                const imageUrl = trigger.dataset.imageUrl;
+                const memberName = trigger.dataset.memberName || "Member";
+
+                image.src = imageUrl || "";
+                image.alt = "Picture of " + memberName;
+                title.textContent = memberName + " - Picture";
+            });
+
+            modal.addEventListener("hidden.bs.modal", function() {
+                image.removeAttribute("src");
+                image.alt = "Member Picture";
+                title.textContent = "Member Picture";
+            });
+        })();
+    </script>
+}

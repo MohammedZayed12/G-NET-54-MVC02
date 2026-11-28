@@ -1,0 +1,89 @@
+@model GymManagment.Busniess.Entitys.Plan
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<section class="membership-checkout-page">
+    <div class="container checkout-container">
+        <a href="/?section=plans" class="checkout-back-link"><i class="bi bi-arrow-left"></i> Back to plans</a>
+
+        <header class="checkout-heading">
+            <span class="checkout-eyebrow">MEMBERSHIP CHECKOUT</span>
+            <h1>Review your plan</h1>
+            <p>Check your membership details and choose how you’d like to pay.</p>
+        </header>
+
+        <div class="checkout-layout">
+            <article class="checkout-plan-card">
+                <div class="checkout-plan-top">
+                    <span class="checkout-plan-icon"><i class="bi bi-stars"></i></span>
+                    <span class="checkout-selected-badge"><i class="bi bi-check-circle-fill"></i> Selected plan</span>
+                </div>
+
+                <span class="checkout-card-label">YOUR MEMBERSHIP</span>
+                <h2>@Model.Name</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <p class="checkout-description">@Model.Description</p>
+                }
+
+                <div class="checkout-price-panel">
+                    <span class="checkout-price-caption">Membership total</span>
+                    <div class="checkout-price"><span>EGP</span><strong>@Model.Price.ToString("N2")</strong></div>
+                    <span class="checkout-duration"><i class="bi bi-calendar3"></i> @Model.DurationDays days</span>
+                </div>
+
+                <div class="checkout-features-heading">
+                    <h3>Included with your plan</h3>
+                    <span>@Model.Features.Count features</span>
+                </div>
+                @if (Model.Features.Any())
+                {
+                    <ul class="checkout-features">
+                        @foreach (var feature in Model.Features.OrderBy(f => f.Label))
+                        {
+                            <li><i class="bi bi-check2"></i><span>@(feature.ValueType == "boolean" ? feature.Label : $"{feature.Label}: {feature.Value}")</span></li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="checkout-no-features">Plan details are available at reception.</p>
+                }
+            </article>
+
+            <aside class="checkout-payment-card">
+                <div class="checkout-payment-heading">
+                    <span class="checkout-payment-icon"><i class="bi bi-credit-card-2-front"></i></span>
+                    <div><span class="checkout-card-label">PAYMENT</span><h2>Choose a method</h2></div>
+                </div>
+
+                <div class="checkout-order-total">
+                    <span>Amount due</span>
+                    <strong><small>EGP</small> @Model.Price.ToString("N2")</strong>
+                </div>
+
+                <form asp-action="Subscribe" method="post" class="checkout-payment-actions">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button class="checkout-pay-online" name="method" value="paymob" type="submit">
+                        <span class="checkout-method-icon"><i class="bi bi-lock-fill"></i></span>
+                        <span class="checkout-method-copy"><strong>Pay online</strong><small>Secure payment with Paymob</small></span>
+                        <i class="bi bi-arrow-right checkout-method-arrow"></i>
+                    </button>
+                    <button class="checkout-pay-cash" name="method" value="cash" type="submit">
+                        <span class="checkout-method-icon"><i class="bi bi-cash-coin"></i></span>
+                        <span class="checkout-method-copy"><strong>Record cash</strong><small>Complete payment at reception</small></span>
+                        <i class="bi bi-arrow-right checkout-method-arrow"></i>
+                    </button>
+                </form>
+
+                <div class="checkout-payment-note">
+                    <i class="bi bi-info-circle"></i>
+                    <p>Online orders stay pending until the payment provider confirms the transaction. Reception can record cash payments for accounts with payment access.</p>
+                </div>
+                <div class="checkout-secure-note"><i class="bi bi-shield-check"></i> Your payment is handled securely.</div>
+            </aside>
+        </div>
+    </div>
+</section>

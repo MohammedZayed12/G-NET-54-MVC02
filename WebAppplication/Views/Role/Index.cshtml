@@ -1,0 +1,73 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole>
+
+@{
+    ViewData["Title"] = "Roles Management";
+    var roleCount = Model?.Count() ?? 0;
+}
+
+<section class="role-management-page">
+    <div class="container role-management-container">
+        <header class="role-management-heading">
+            <div>
+                <span class="role-management-eyebrow"><i class="bi bi-shield-lock"></i> ACCESS CONTROL</span>
+                <h1>Roles &amp; permissions</h1>
+                <p>Manage the roles that control access across your club.</p>
+            </div>
+            <a asp-action="Create" class="role-create-button"><i class="bi bi-plus-lg"></i> Create new role</a>
+        </header>
+
+        <div class="role-list-card">
+            <div class="role-list-topline">
+                <div>
+                    <h2>All roles</h2>
+                    <p>Review a role or update the permissions assigned to it.</p>
+                </div>
+                <span class="role-count"><i class="bi bi-shield-check"></i> @roleCount @(roleCount == 1 ? "role" : "roles")</span>
+            </div>
+
+            @if (roleCount == 0)
+            {
+                <div class="role-empty-state">
+                    <span><i class="bi bi-shield-lock"></i></span>
+                    <h3>No roles yet</h3>
+                    <p>Create a role to start managing access for your team.</p>
+                    <a asp-action="Create" class="role-create-button"><i class="bi bi-plus-lg"></i> Create new role</a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive role-table-wrap">
+                    <table class="table role-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Role</th>
+                                <th scope="col" class="role-action-heading">Access settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var role in Model!)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="role-name-cell">
+                                            <span class="role-row-icon"><i class="bi bi-person-badge"></i></span>
+                                            <span>
+                                                <strong>@role.Name</strong>
+                                                <small>Club access role</small>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td class="role-action-cell">
+                                        <a asp-action="EditPermissions" asp-route-id="@role.Id" class="role-manage-button">
+                                            <i class="bi bi-sliders2"></i> Manage permissions <i class="bi bi-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</section>

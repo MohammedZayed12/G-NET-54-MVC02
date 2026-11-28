@@ -1,0 +1,75 @@
+@using GymManagment.Busniess.ViewModel.PlanView
+@model CreatePlanViewModel
+
+@{
+    ViewData["Title"] = "Create Plan";
+}
+
+<section class="plan-create-page">
+    <div class="container plan-create-container">
+        <a asp-action="Index" class="plan-create-back"><i class="bi bi-arrow-left"></i> Back to plans</a>
+
+        <header class="plan-create-heading">
+            <span class="plan-create-eyebrow"><i class="bi bi-layers"></i> MEMBERSHIP MANAGEMENT</span>
+            <h1>Create a membership plan</h1>
+            <p>Set the name, duration, and price members will see.</p>
+        </header>
+
+        <article class="plan-create-card">
+            <div class="plan-create-card-heading">
+                <span class="plan-create-icon"><i class="bi bi-plus-lg"></i></span>
+                <div><h2>Plan details</h2><p>Complete the information below to add a new plan.</p></div>
+            </div>
+
+            <form asp-controller="Plan" asp-action="Create" method="post" class="plan-create-form">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="plan-create-validation" role="alert"></div>
+
+                <div class="plan-create-fields">
+                    <div class="plan-create-field plan-create-field-wide">
+                        <label asp-for="Name" class="form-label">Plan name</label>
+                        <input asp-for="Name" class="form-control" placeholder="e.g. Premium Plan" autocomplete="off" />
+                        <span asp-validation-for="Name" class="plan-create-field-error"></span>
+                    </div>
+
+                    <div class="plan-create-field">
+                        <label asp-for="DurationDays" class="form-label">Duration</label>
+                        <div class="plan-create-input-suffix">
+                            <input asp-for="DurationDays" type="number" min="1" max="3650" class="form-control" placeholder="30" />
+                            <span>days</span>
+                        </div>
+                        <span asp-validation-for="DurationDays" class="plan-create-field-error"></span>
+                    </div>
+
+                    <div class="plan-create-field">
+                        <label asp-for="Price" class="form-label">Price</label>
+                        <div class="plan-create-price-input">
+                            <span>EGP</span>
+                            <input asp-for="Price" type="number" min="0.01" max="1000000" step="0.01" class="form-control" placeholder="0.00" />
+                        </div>
+                        <span asp-validation-for="Price" class="plan-create-field-error"></span>
+                    </div>
+
+                    <div class="plan-create-field plan-create-field-wide">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe what members get with this plan..."></textarea>
+                        <span asp-validation-for="Description" class="plan-create-field-error"></span>
+                    </div>
+                </div>
+
+                <div class="plan-create-form-footer">
+                    <span class="plan-create-hint"><i class="bi bi-info-circle"></i> You can update these details later.</span>
+                    <div class="plan-create-actions">
+                        <a asp-action="Index" class="plan-create-cancel">Cancel</a>
+                        <button type="submit" class="plan-create-submit"><i class="bi bi-check2"></i> Create plan</button>
+                    </div>
+                </div>
+            </form>
+        </article>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,191 @@
+@model IEnumerable<GymManagment.Busniess.Entitys.Branch>
+@{
+    ViewData["Title"] = "Branches";
+}
+
+<style>
+    .branches-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
+    }
+
+    /* رأس الصفحة */
+    .section-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: #d93829;
+        background-color: rgba(217, 56, 41, 0.1);
+        padding: 4px 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .page-heading h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.5px;
+        margin: 0 0 6px 0;
+    }
+
+    .page-heading p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    /* كارت الفرع مطابق للصورة */
+    .branch-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .branch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(28, 38, 48, 0.08);
+        }
+
+    .branch-cover {
+        height: 165px;
+        width: 100%;
+        background-color: #1c2630;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .branch-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .branch-code-pill {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background-color: rgba(28, 38, 48, 0.85);
+        backdrop-filter: blur(4px);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 9px;
+        border-radius: 5px;
+        letter-spacing: 0.4px;
+    }
+
+    .branch-body {
+        padding: 20px 22px 22px 22px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .branch-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 8px 0;
+        letter-spacing: -0.3px;
+    }
+
+    .branch-address {
+        font-size: 13px;
+        color: #4b5563;
+        margin: 0 0 6px 0;
+        line-height: 1.5;
+    }
+
+    .branch-hours {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 13px;
+        color: #6b7280;
+        margin: 0 0 18px 0;
+        white-space: pre-wrap;
+        line-height: 1.5;
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+
+    /* شارات المميزات بالأسفل */
+    .badge-row {
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid #f3f4f6;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .feature-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #374151;
+        background-color: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        padding: 4px 10px;
+        border-radius: 6px;
+    }
+
+        .feature-badge i {
+            color: #1c2630;
+            font-size: 12px;
+        }
+</style>
+
+<div class="container py-4 branches-page">
+    <div class="page-heading mb-4">
+        <span class="section-label">CLUBS</span>
+        <h2>Branches and what they offer</h2>
+        <p>Every member can train at any branch. Sauna can live in one club, parking can live in all of them.</p>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var branch in Model)
+        {
+            <div class="col-lg-4 col-md-6">
+                <article class="branch-card">
+                    <div class="branch-cover">
+                        <img src="@(string.IsNullOrWhiteSpace(branch.ImageUrl) ? "/images/branch-nasr.jpg" : branch.ImageUrl)"
+                             alt="@branch.Name"
+                             onerror="this.style.display='none'" />
+                        @if (!string.IsNullOrWhiteSpace(branch.Code))
+                        {
+                            <span class="branch-code-pill">@branch.Code</span>
+                        }
+                    </div>
+
+                    <div class="branch-body">
+                        <h3 class="branch-title">@branch.Name</h3>
+                        <p class="branch-address">@branch.Address</p>
+                        <pre class="branch-hours">@branch.WorkingHours</pre>
+
+                        <div class="badge-row">
+                            @foreach (var link in branch.BranchFeatures)
+                            {
+                                <span class="feature-badge">
+                                    <i class="bi @link.Feature.Icon"></i>
+                                    <span>@link.Feature.Name</span>
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</div>

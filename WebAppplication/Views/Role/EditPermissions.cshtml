@@ -1,0 +1,38 @@
+﻿@model GymManagment.Busniess.ViewModel.RoleViewModel.RolePermissionViewModel
+
+@{
+    ViewData["Title"] = "Edit permissions";
+}
+
+<div class="container py-4">
+    <div class="page-heading mb-4">
+        <span class="section-label">RBAC</span>
+        <h2>Permissions for @Model.RoleName</h2>
+        <p>Access is granted by permission, never by role name.</p>
+    </div>
+
+    <form asp-action="EditPermissions" method="post" class="surface-card p-4">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="RoleId" />
+        <input type="hidden" asp-for="RoleName" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            @for (var i = 0; i < Model.Permissions.Count; i++)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <label class="permission-chip">
+                        <input type="hidden" asp-for="Permissions[i].Name" />
+                        <input asp-for="Permissions[i].IsSelected" class="form-check-input" />
+                        <span>@Model.Permissions[i].Name</span>
+                    </label>
+                </div>
+            }
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-custom">Save permissions</button>
+            <a asp-action="Index" class="btn btn-outline-custom">Back</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,117 @@
+@using GymManagment.Busniess.Entitys
+@{
+    ViewData["Title"] = "My training";
+    var membership = ViewBag.Membership as MemberShip;
+    var checkIns = ViewBag.CheckIns as List<GymCheckIn> ?? new List<GymCheckIn>();
+    var bookings = ViewBag.Bookings as List<Booking> ?? new List<Booking>();
+    var notes = ViewBag.Notifications as List<AppNotification> ?? new List<AppNotification>();
+    var attended = (int)(ViewBag.Attended ?? 0);
+    var total = bookings.Count;
+    var percent = total == 0 ? 0 : (int)Math.Round(attended * 100.0 / total);
+}
+
+<div class="container py-4" id="member-portal">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (ViewBag.Unlinked == true)
+    {
+        <div class="surface-card p-5">
+            <span class="section-label">MEMBER</span>
+            <h2>Your login is ready</h2>
+            <p class="text-secondary">Reception still needs to link this account to a member profile before the QR and attendance history appear.</p>
+        </div>
+    }
+    else
+    {
+        <div class="page-heading mb-4">
+            <span class="section-label">MEMBER</span>
+            <h2>@ViewBag.MemberName</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4"><div class="kpi-card"><span>Subscription</span><strong>@(membership?.Plan?.Name ?? "None")</strong><small>@(membership == null ? "No active plan" : $"Ends {membership.EndDate:dd MMM yyyy}")</small></div></div>
+                    <div class="col-md-4"><div class="kpi-card"><span>Check-ins this month</span><strong>@ViewBag.MonthCheckIns</strong></div></div>
+                    <div class="col-md-4"><div class="kpi-card"><span>Streak</span><strong>@ViewBag.Streak <small>days</small></strong></div></div>
+                </div>
+
+                <div class="surface-card p-4 mb-4">
+                    <div class="d-flex justify-content-between">
+                        <h3>Sessions</h3>
+                        <span>@attended attended · @ViewBag.Missed missed · @ViewBag.Upcoming upcoming</span>
+                    </div>
+                    <div class="progress gym-progress my-3">
+                        <div class="progress-bar" style="width:@percent%"></div>
+                    </div>
+                    <p class="mb-3">Attended @attended of @total booked sessions.</p>
+                    @foreach (var booking in bookings)
+                    {
+                        var status = booking.IsAttended ? "attended" : booking.Session.EndDate < DateTime.UtcNow ? "missed" : "upcoming";
+                        <div class="session-row">
+                            <div>
+                                <strong>@booking.Session.Description</strong>
+                                <span>@booking.Session.Trainer?.Name · @booking.Session.StartDate.ToLocalTime().ToString("ddd dd MMM · HH:mm")</span>
+                            </div>
+                            <em class="status-@status">@status</em>
+                        </div>
+                    }
+                </div>
+
+                <div class="surface-card p-4">
+                    <h3>Gym visits</h3>
+                    @foreach (var visit in checkIns)
+                    {
+                        <div class="session-row">
+                            <div>
+                                <strong>@visit.CheckInAt.ToLocalTime().ToString("dddd dd MMM")</strong>
+                                <span>@visit.CheckInAt.ToLocalTime().ToString("HH:mm")</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="surface-card p-4 text-center qr-card">
+                    <h3>Door code</h3>
+                    <p class="text-secondary">Refreshes every 15 minutes.</p>
+                    <div id="qrcode" class="my-3"></div>
+                    <code id="qr-token">@ViewBag.QrToken</code>
+                </div>
+                <div class="surface-card p-4 mt-4" id="live-note">
+                    <h3>Updates</h3>
+                    @foreach (var note in notes)
+                    {
+                        <p class="mb-2"><strong>@note.Type</strong><br />@note.Payload</p>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const token = document.getElementById("qr-token");
+        if (token && window.QRCode) {
+            new QRCode(document.getElementById("qrcode"), { text: token.textContent.trim(), width: 220, height: 220, colorDark: "#121413", colorLight: "#ffffff" });
+        }
+        if (window.signalR && document.getElementById("member-portal")) {
+            const connection = new signalR.HubConnectionBuilder().withUrl("/hubs/notifications").build();
+            connection.on("attendanceUpdated", (payload) => {
+                const box = document.getElementById("live-note");
+                const line = document.createElement("p");
+                line.innerHTML = "<strong>Just now</strong><br />Checked in at " + payload.at + ". Sessions marked: " + payload.sessionsMarked + ".";
+                box.prepend(line);
+            });
+            connection.start();
+        }
+    </script>
+}

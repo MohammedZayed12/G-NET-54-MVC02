@@ -1,0 +1,376 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .dashboard-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
+    }
+
+    /* رأس الصفحة */
+    .section-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: #d93829;
+        background-color: rgba(217, 56, 41, 0.1);
+        padding: 4px 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .page-heading h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.5px;
+        margin: 0 0 6px 0;
+    }
+
+    .page-heading p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    /* بطاقات الإحصائيات (KPIs) */
+    .kpi-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px 22px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(28, 38, 48, 0.06);
+        }
+
+        .kpi-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #1c2630;
+        }
+
+        .kpi-card.accent-red::before {
+            background-color: #d93829;
+        }
+
+        .kpi-card.accent-blue::before {
+            background-color: #2e75b6;
+        }
+
+        .kpi-card.accent-green::before {
+            background-color: #1e9e5a;
+        }
+
+        .kpi-card.accent-yellow::before {
+            background-color: #f5c324;
+        }
+
+    .kpi-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .kpi-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .kpi-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background-color: #f3f4f6;
+        color: #1c2630;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .kpi-value {
+        font-size: 30px;
+        font-weight: 700;
+        color: #111827;
+        letter-spacing: -0.6px;
+        line-height: 1.1;
+    }
+
+        .kpi-value small {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-left: 2px;
+        }
+
+    /* بطاقات الرسوم البيانية */
+    .surface-card {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+        .chart-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+            letter-spacing: -0.2px;
+        }
+
+    .chart-subtitle {
+        font-size: 12px;
+        color: #9ca3af;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container py-4 dashboard-page">
+    <div class="page-heading mb-4">
+        <span class="section-label">OPERATIONS</span>
+        <h2>This month on the floor</h2>
+        <p>Members, revenue and check-ins from the live records.</p>
+    </div>
+
+    <!-- ================= بطاقات الإحصائيات ================= -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card accent-blue">
+                <div class="kpi-top">
+                    <span class="kpi-title">Active members</span>
+                    <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+                </div>
+                <strong class="kpi-value">@ViewBag.ActiveMembers</strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card accent-green">
+                <div class="kpi-top">
+                    <span class="kpi-title">New this month</span>
+                    <div class="kpi-icon"><i class="bi bi-person-plus-fill"></i></div>
+                </div>
+                <strong class="kpi-value">@ViewBag.NewMembers</strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card accent-red">
+                <div class="kpi-top">
+                    <span class="kpi-title">Revenue</span>
+                    <div class="kpi-icon"><i class="bi bi-cash-stack"></i></div>
+                </div>
+                <strong class="kpi-value">@(((decimal)ViewBag.Revenue).ToString("N0")) <small>EGP</small></strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card accent-yellow">
+                <div class="kpi-top">
+                    <span class="kpi-title">Check-ins today</span>
+                    <div class="kpi-icon"><i class="bi bi-qr-code-scan"></i></div>
+                </div>
+                <strong class="kpi-value">@ViewBag.TodayCheckIns</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= الرسوم البيانية ================= -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="surface-card">
+                <div class="chart-header">
+                    <h3>Revenue</h3>
+                    <span class="chart-subtitle">Monthly trend (EGP)</span>
+                </div>
+                <canvas id="revenueChart" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="surface-card">
+                <div class="chart-header">
+                    <h3>Plans</h3>
+                    <span class="chart-subtitle">Active distribution</span>
+                </div>
+                <canvas id="planChart" height="180"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="surface-card">
+                <div class="chart-header">
+                    <h3>Check-ins by branch</h3>
+                    <span class="chart-subtitle">Visits per club</span>
+                </div>
+                <canvas id="branchChart" height="140"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="surface-card">
+                <div class="chart-header">
+                    <h3>Attendance by hour</h3>
+                    <span class="chart-subtitle">Peak floor hours</span>
+                </div>
+                <canvas id="hourChart" height="140"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const brandRed = "#d93829";
+        const brandNavy = "#1c2630";
+        const plateBlue = "#2e75b6";
+        const plateYellow = "#f5c324";
+        const plateGreen = "#1e9e5a";
+        const plateGray = "#8c96a0";
+        const gridColor = "#f3f4f6";
+
+        Chart.defaults.color = "#6b7280";
+        Chart.defaults.font.family = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+        Chart.defaults.font.size = 12;
+
+        const revenueLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.RevenueLabels));
+        const revenueValues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.RevenueValues));
+        const branchLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.BranchLabels));
+        const branchValues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.BranchValues));
+        const planLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.PlanLabels));
+        const planValues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.PlanValues));
+        const hourLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.HourLabels));
+        const hourValues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.HourValues));
+
+        // 1. رسم الإيرادات
+        new Chart(document.getElementById("revenueChart"), {
+            type: "line",
+            data: {
+                labels: revenueLabels,
+                datasets: [{
+                    data: revenueValues,
+                    borderColor: brandRed,
+                    backgroundColor: "rgba(217, 56, 41, 0.08)",
+                    pointBackgroundColor: brandRed,
+                    pointBorderColor: "#ffffff",
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    fill: true,
+                    tension: 0.35
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { color: gridColor }, border: { display: false } }
+                }
+            }
+        });
+
+        // 2. توزيع الخطط (بألوان الأوزان الخمسة في الهوية البصرية)
+        new Chart(document.getElementById("planChart"), {
+            type: "doughnut",
+            data: {
+                labels: planLabels,
+                datasets: [{
+                    data: planValues,
+                    backgroundColor: [brandRed, plateBlue, plateYellow, plateGreen, plateGray],
+                    borderWidth: 2,
+                    borderColor: "#ffffff"
+                }]
+            },
+            options: {
+                cutout: "68%",
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: { usePointStyle: true, padding: 16 }
+                    }
+                }
+            }
+        });
+
+        // 3. الحضور حسب الفرع
+        new Chart(document.getElementById("branchChart"), {
+            type: "bar",
+            data: {
+                labels: branchLabels,
+                datasets: [{
+                    data: branchValues,
+                    backgroundColor: brandNavy,
+                    borderRadius: 6,
+                    barPercentage: 0.55
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { color: gridColor }, border: { display: false } }
+                }
+            }
+        });
+
+        // 4. الحضور حسب الساعة
+        new Chart(document.getElementById("hourChart"), {
+            type: "bar",
+            data: {
+                labels: hourLabels,
+                datasets: [{
+                    data: hourValues,
+                    backgroundColor: plateBlue,
+                    borderRadius: 6,
+                    barPercentage: 0.65
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { color: gridColor }, border: { display: false } }
+                }
+            }
+        });
+
+        // التحديث اللحظي عبر SignalR
+        if (window.signalR) {
+            const connection = new signalR.HubConnectionBuilder().withUrl("/hubs/notifications").build();
+            connection.on("scanResult", () => location.reload());
+            connection.start();
+        }
+    </script>
+}

@@ -1,0 +1,306 @@
+﻿@model IEnumerable<SessionViewModel>
+
+@{
+    ViewData["Title"] = "Sessions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var canManageSessions =
+        User.HasClaim("Permission", "sessions.manage");
+
+    var canBookSessions =
+        User.HasClaim("Permission", "sessions.book");
+
+    var permissionClaims = User.Claims
+        .Where(claim => claim.Type == "Permission")
+        .Select(claim => claim.Value)
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .OrderBy(value => value)
+        .ToList();
+
+    var permissionGroups = permissionClaims
+        .GroupBy(permission => permission.Contains('.') ? permission.Split('.')[0] : "general")
+        .OrderBy(group => group.Key)
+        .ToList();
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div id="Alert" class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        @TempData["SuccessMessage"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["ErrorMessage"] != null)
+{
+    <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        @TempData["ErrorMessage"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="container py-4 session-index-page">
+
+    <!-- Page Header -->
+    <header class="session-index-header">
+
+        <div>
+            <span class="session-index-eyebrow"><i class="bi bi-calendar2-week"></i> CLASS SCHEDULE</span>
+            <h2 class="mb-1">
+                Training Sessions
+            </h2>
+
+            <p class="mb-0">
+                View gym training sessions and classes
+            </p>
+        </div>
+
+        @if (canManageSessions)
+        {
+            <div>
+                <a asp-controller="Session"
+                   asp-action="Create"
+                   class="session-add-button">
+
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Add Session
+                </a>
+            </div>
+        }
+
+    </header>
+
+    <section class="session-access-panel mb-4" aria-labelledby="session-access-title">
+        <div class="session-access-heading">
+            <div class="session-access-title-wrap">
+                <span class="session-access-icon"><i class="bi bi-shield-check"></i></span>
+                <div>
+                    <span class="session-access-eyebrow">ACCOUNT ACCESS</span>
+                    <h3 id="session-access-title">Your permissions</h3>
+                </div>
+            </div>
+            <div class="session-access-user">
+                <span class="session-user-avatar"><i class="bi bi-person-fill"></i></span>
+                <span><small>Signed in as</small><strong>@(User.Identity?.Name ?? "Unknown")</strong></span>
+                <span class="permission-count">@permissionClaims.Count permissions</span>
+            </div>
+        </div>
+
+        <div class="session-access-statuses">
+            <div class="session-access-status @(canBookSessions ? "is-enabled" : "is-disabled")">
+                <span class="status-icon"><i class="bi bi-calendar2-check"></i></span>
+                <span><small>Session booking</small><strong>@(canBookSessions ? "Available to you" : "Not enabled")</strong></span>
+                <i class="bi @(canBookSessions ? "bi-check-circle-fill" : "bi-dash-circle") status-indicator"></i>
+            </div>
+            <div class="session-access-status @(canManageSessions ? "is-enabled" : "is-disabled")">
+                <span class="status-icon"><i class="bi bi-sliders"></i></span>
+                <span><small>Session management</small><strong>@(canManageSessions ? "Available to you" : "Not enabled")</strong></span>
+                <i class="bi @(canManageSessions ? "bi-check-circle-fill" : "bi-dash-circle") status-indicator"></i>
+            </div>
+        </div>
+
+        <div class="permission-groups-heading">
+            <h4>Permission details</h4>
+            <span>Access granted to this account</span>
+        </div>
+        <div class="permission-groups-grid">
+            @foreach (var group in permissionGroups)
+            {
+                <section class="permission-group" aria-label="@group.Key permissions">
+                    <h5><i class="bi bi-grid-1x2"></i>@group.Key.Replace("_", " ")</h5>
+                    <div class="permission-chips">
+                        @foreach (var permission in group)
+                        {
+                            <span class="permission-chip">@permission</span>
+                        }
+                    </div>
+                </section>
+            }
+        </div>
+    </section>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-3 session-cards-grid">
+
+            @foreach (var session in Model)
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <div class="card h-100 session-list-card">
+
+                        <!-- Session Header -->
+                        <div class="card-header session-list-header @(session.Status == "Ongoing" ? "is-ongoing" : session.Status == "Upcoming" ? "is-upcoming" : "is-completed")">
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <h5 class="session-card-title mb-0">
+                                    <span class="session-card-icon"><i class="bi bi-calendar-event"></i></span>
+                                    <span>@session.CategoryName</span>
+                                </h5>
+
+                                <span class="session-status-badge">
+                                    @session.Status
+                                </span>
+
+                            </div>
+                        </div>
+
+                        <!-- Session Details -->
+                        <div class="card-body session-list-body">
+
+                            <p class="session-description">
+                                @session.Description
+                            </p>
+
+                            <div class="session-info-grid">
+
+                                <div class="session-info-row">
+                                    <i class="bi bi-person"></i>
+                                    <span><small>Trainer</small><strong>@session.TrainerName</strong></span>
+                                </div>
+
+                                <div class="session-info-row">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span><small>Date</small><strong>@session.DateDisplay</strong></span>
+                                </div>
+
+                                <div class="session-info-row">
+                                    <i class="bi bi-clock"></i>
+                                    <span><small>Time</small><strong>@session.TimeRangeDisplay</strong></span>
+                                </div>
+
+                                <div class="session-info-row">
+                                    <i class="bi bi-hourglass-split"></i>
+                                    <span><small>Duration</small><strong>@session.Duration</strong></span>
+                                </div>
+
+                                <div class="session-info-row session-info-full">
+                                    <i class="bi bi-people"></i>
+                                    <span><small>Available slots</small><strong>@session.AvailableSlots / @session.Capacity</strong></span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Session Actions -->
+                        <div class="card-footer session-list-footer">
+
+                            <div class="d-grid gap-2">
+
+                                <!-- View Details -->
+                                <a asp-controller="Session"
+                                   asp-action="Details"
+                                   asp-route-id="@session.Id"
+                                   class="session-view-button">
+
+                                    <i class="bi bi-eye me-1"></i>
+                                    View Details
+                                </a>
+
+                                <!-- Book Session -->
+                                @if (canBookSessions
+                                    && !canManageSessions
+                                    && session.Status == "Upcoming"
+                                    && session.AvailableSlots > 0)
+                                {
+                                    <form asp-controller="Session"
+                                          asp-action="Book"
+                                          asp-route-id="@session.Id"
+                                          method="post">
+
+                                        <button type="submit"
+                                                class="session-book-button">
+
+                                            <i class="bi bi-calendar-check me-1"></i>
+                                            Book Session
+                                        </button>
+
+                                    </form>
+                                }
+
+                                <!-- Edit and Delete -->
+                                @if (canManageSessions)
+                                {
+                                    <div class="d-flex gap-2">
+
+                                        <a asp-controller="Session"
+                                           asp-action="Edit"
+                                           asp-route-id="@session.Id"
+                                           class="session-edit-button">
+
+                                            <i class="bi bi-pencil me-1"></i>
+                                            Edit
+                                        </a>
+
+                                        <a asp-controller="Session"
+                                           asp-action="Delete"
+                                           asp-route-id="@session.Id"
+                                           class="session-delete-button">
+
+                                            <i class="bi bi-trash me-1"></i>
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="session-empty-state">
+
+            <i class="bi bi-calendar-x text-muted mb-3"
+               style="font-size: 4rem;"></i>
+
+            <h3 class="fw-bold">
+                No Sessions Available
+            </h3>
+
+            @if (canManageSessions)
+            {
+                <p class="text-muted mb-4">
+                    Create your first training session to get started.
+                </p>
+
+                <a asp-controller="Session"
+                   asp-action="Create"
+                   class="btn btn-primary btn-lg px-4 shadow-sm">
+
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Add New Session
+                </a>
+            }
+            else
+            {
+                <p class="text-muted mb-4">
+                    There are currently no sessions to display.
+                </p>
+            }
+
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    <partial name="_AlertBoxScript" />
+}
